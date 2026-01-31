@@ -56,7 +56,7 @@ document.getElementById('save-db').addEventListener('click', async (e) => {
 
     
     if (nameValue === "") {
-        alert("Bhai, Name likhna zaroori hai!");
+        alert("write your name!");
         return;
     }
 
@@ -67,7 +67,7 @@ document.getElementById('save-db').addEventListener('click', async (e) => {
         phone: phoneValue,
         experience: expValue,
         skills: skillsValue,
-        createdAt: new Date() // Firebase automatically isay timestamp bana dega
+        createdAt: new Date() 
     };
 
     try {

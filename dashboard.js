@@ -1,9 +1,13 @@
+
 import { db, auth } from "./firebase.config.js";
+
 import { 
     collection, 
     query, 
     where, 
-    getDocs 
+    getDocs,
+    doc, 
+    deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { 
     onAuthStateChanged, 
@@ -13,13 +17,12 @@ import {
 const resumesList = document.getElementById('resumes-container');
 const logoutBtn = document.getElementById('logout-btn');
 
-// 1. Auth State Check (Redirect if not logged in)
 onAuthStateChanged(auth, async (user) => {
     if (user) {
         console.log("User verified:", user.uid);
         fetchResumes(user.uid);
     } else {
-        // Agar user login nahi hai to index par bhejo
+        
         window.location.replace("index.html");
     }
 });
@@ -31,7 +34,7 @@ async function fetchResumes(uid) {
         const querySnapshot = await getDocs(q);
         
         const resumesList = document.getElementById('resumes-container');
-        resumesList.innerHTML = ""; // Loader hatayein
+        resumesList.innerHTML = ""; 
 
         if (querySnapshot.empty) {
             resumesList.innerHTML = `
@@ -49,7 +52,7 @@ async function fetchResumes(uid) {
                 : "N/A";
 
             resumesList.innerHTML += `
-                <div class="col-md-6 col-lg-4 mb-4">
+                <div class="col-md-6 col-lg-4 mb-4" id="card-${doc.id}>
                     <div class="card resume-card shadow-sm border-0">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-center mb-3">
@@ -72,10 +75,10 @@ async function fetchResumes(uid) {
                             <div class="d-flex justify-content-between align-items-center mt-4">
                                 <span class="badge rounded-pill bg-light text-dark border">${dateStr}</span>
                                 <div class="btn-group">
-                                    <button class="btn btn-sm btn-primary rounded-start px-3" onclick="window.print()">
-                                        <i class="bi bi-printer me-1"></i> Print
-                                    </button>
-                                    <button class="btn btn-sm btn-outline-danger rounded-end" onclick="deleteResume('${doc.id}')">
+                                    <button class="btn btn-sm btn-primary flex-grow-1" onclick="viewResumeDetails('${doc.id}')">
+                        <i class="bi bi-eye me-1"></i> View Detail
+                    </button>
+                                    <button class="btn btn-sm btn-outline-primary rounded-end" onclick="deleteResume('${doc.id}')">
                                         <i class="bi bi-trash"></i>
                                     </button>
                                 </div>
@@ -86,6 +89,42 @@ async function fetchResumes(uid) {
         });
     } catch (error) {
         console.error("Error fetching resumes:", error);
-        document.getElementById('resumes-container').innerHTML = `<div class='alert alert-danger'>Data load karne mein masla hua.</div>`;
+        document.getElementById('resumes-container').innerHTML = `<div class='alert alert-danger'>
+        Data load karne mein masla hua.</div>`;
     }
 }
+
+window.deleteResume = async (id) => {
+ const confirmDelete = confirm(" R U Sure?");
+    
+    if (confirmDelete) {
+        try {
+            console.log("Deleting resume with ID:", id);
+            
+            
+            const docRef = doc(db, "resumes", id);
+            await deleteDoc(docRef);
+            
+            
+            const cardElement = document.getElementById(`card-${id}`);
+            if (cardElement) {
+                cardElement.remove();
+            }
+
+            alert("Resume delete !");
+
+            
+            if (document.getElementById('resumes-container').children.length === 0) {
+                location.reload();
+            }
+
+        } catch (error) {
+            console.error("Delete karne mein error aaya:", error);
+            alert("Ghalti: " + error.message);
+        }
+    }
+};
+window.viewResumeDetails = (id) => {
+    
+    window.location.href = `view-resume.html?id=${id}`;
+};
