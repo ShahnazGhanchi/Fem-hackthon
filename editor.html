@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Resume Editor</title>
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+<body class="bg-light">
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-5 p-4 bg-white shadow-sm" style="height: 100vh; overflow-y: auto;">
+            <a href="dashboard.html" class="btn btn-outline-secondary mb-3">← Back to Dashboard</a>
+            <h3 class="fw-bold">Build Your Resume</h3>
+            <hr>
+            
+            <form id="resume-form">
+                <div class="mb-4">
+                    <h5>Personal Info</h5>
+                    <input type="text" id="name-input" class="form-control mb-2" placeholder="Full Name">
+                    <input type="email" id="email-input" class="form-control mb-2" placeholder="Email Address">
+                    <input type="text" id="phone-input" class="form-control mb-2" placeholder="Phone Number">
+                </div>
+
+                <div class="mb-4">
+                    <h5>Work Experience</h5>
+                    <textarea id="exp-input" class="form-control" rows="4" placeholder="Briefly describe your work experience..."></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <h5>Skills</h5>
+                    <input type="text" id="skills-input" class="form-control" placeholder="e.g. HTML, CSS, JavaScript">
+                </div>
+
+                <button type="button" id="save-db" class="btn btn-primary w-100 mb-2">Save to Cloud</button>
+                <!-- <button type="button" onclick="window.print()" class="btn btn-dark w-100">Download PDF</button> -->
+            </form>
+        </div>
+
+        <div class="col-md-7 p-5 bg-secondary d-none d-md-block" style="height: 100vh; overflow-y: auto;">
+            <div id="resume-preview">
+                <div class="preview-header text-center">
+                    <h1 id="p-name" class="fw-bold">YOUR NAME</h1>
+                    <p><span id="p-email">email@example.com</span> | <span id="p-phone">0300-1234567</span></p>
+                </div>
+
+                <div class="preview-section">
+                    <h4 class="text-primary fw-bold">EXPERIENCE</h4>
+                    <p id="p-exp">Your work history will appear here...</p>
+                </div>
+
+                <div class="preview-section">
+                    <h4 class="text-primary fw-bold">SKILLS</h4>
+                    <p id="p-skills">Your skills will appear here...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="editor.js"></script>
+
+</body>
+</html>

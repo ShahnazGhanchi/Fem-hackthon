@@ -1,0 +1,59 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    
+}
+body {
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.card {
+    border: none;
+}
+.btn-primary {
+    background-color: #764ba2;
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #5a3782;
+}
+/* resume */
+#resume-preview {
+            background: white;
+            min-height: 297mm; /* A4 size feel */
+            width: 100%;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .preview-section { margin-bottom: 20px; }
+        .preview-header { border-bottom: 2px solid #333; margin-bottom: 10px; }
+        /* show card */
+        .resume-card {
+    transition: all 0.3s ease;
+    border-radius: 15px;
+    background: #ffffff;
+}
+
+.resume-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1) !important;
+}
+
+.avatar-circle {
+    width: 48px;
+    height: 48px;
+    
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px; /* Thoda rounded square look */
+    font-weight: bold;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 10px rgba(37, 117, 252, 0.3);
+}
+
+.card-text i {
+    width: 20px;
+}

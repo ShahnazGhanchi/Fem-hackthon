@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESUME-BUILDER</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="card shadow-lg" style="width: 100%; max-width: 450px; border-radius: 15px;">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h2 id="form-title" class="fw-bold">Welcome Back</h2>
+                    <p id="form-subtitle" class="text-muted">Please enter your details</p>
+                </div>
+
+                <form id="auth-form">
+                    <div class="mb-3 d-none" id="name-field">
+    <label for="auth-name" class="form-label">Full Name</label>
+    <input type="text" class="form-control" id="auth-name" placeholder="Apna poora naam likhein">
+</div>
+<div class="mb-3">
+    <label for="auth-email" class="form-label">Email Address</label>
+    <input type="email" class="form-control" id="auth-email" autocomplete="username" placeholder="name@example.com" required>
+</div>
+
+<div class="mb-3">
+    <label for="auth-password" class="form-label">Password</label>
+    <input type="password" class="form-control" id="auth-password" autocomplete="current-password" placeholder="Kam az kam 8 characters" required>
+</div>
+                    
+
+                    <button type="submit" id="submit-btn" class="btn btn-primary w-100 py-2 mb-3">Login</button>
+
+                    <button type="button" id="google-btn" class="btn btn-outline-danger w-100 py-2">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/action/google/light_speed_1x.png"
+                            width="20" class="me-2">
+                        Continue with Google
+                    </button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p id="toggle-text">Don't have an account? <a href="#" id="toggle-link"
+                            class="text-decoration-none fw-bold">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="auth.js"></script>
+
+</body>
+
+</html>
