@@ -21,7 +21,7 @@ body {
 /* resume */
 #resume-preview {
             background: white;
-            min-height: 297mm; /* A4 size feel */
+            min-height: 297mm; 
             width: 100%;
             padding: 40px;
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
@@ -48,7 +48,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px; /* Thoda rounded square look */
+    border-radius: 12px; 
     font-weight: bold;
     font-size: 1.3rem;
     box-shadow: 0 4px 10px rgba(37, 117, 252, 0.3);

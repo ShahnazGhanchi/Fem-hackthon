@@ -52,7 +52,7 @@ async function fetchResumes(uid) {
                 : "N/A";
 
             resumesList.innerHTML += `
-                <div class="col-md-6 col-lg-4 mb-4" id="card-${doc.id}>
+                <div class="col-md-6 col-lg-4 mb-4" id="card-${doc.id}">
                     <div class="card resume-card shadow-sm border-0">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-center mb-3">
@@ -69,7 +69,16 @@ async function fetchResumes(uid) {
                                 <i class="bi bi-envelope me-2 text-primary"></i>${data.email || 'No email'}
                             </p>
                             <p class="card-text mb-3 text-truncate text-secondary">
+                                <i class="bi bi-briefcase me-2 text-primary"></i>${data.address || 'address'}
+                            </p>
+                             <p class="card-text mb-3 text-truncate text-secondary">
+                                <i class="bi bi-briefcase me-2 text-primary"></i>${data.education|| 'Fresher'}
+                            </p>
+                             <p class="card-text mb-3 text-truncate text-secondary">
                                 <i class="bi bi-briefcase me-2 text-primary"></i>${data.experience || 'Fresher'}
+                            </p>
+                             <p class="card-text mb-3 text-truncate text-secondary">
+                                <i class="bi bi-briefcase me-2 text-primary"></i>${data.skills|| 'Fresher'}
                             </p>
                             
                             <div class="d-flex justify-content-between align-items-center mt-4">
@@ -78,6 +87,9 @@ async function fetchResumes(uid) {
                                     <button class="btn btn-sm btn-primary flex-grow-1" onclick="viewResumeDetails('${doc.id}')">
                         <i class="bi bi-eye me-1"></i> View Detail
                     </button>
+                    <button class="btn btn-sm btn-warning" onclick="editResume('${doc.id}')">
+                     <i class="bi bi-pencil"></i>
+                </button>
                                     <button class="btn btn-sm btn-outline-primary rounded-end" onclick="deleteResume('${doc.id}')">
                                         <i class="bi bi-trash"></i>
                                     </button>
@@ -126,5 +138,18 @@ window.deleteResume = async (id) => {
 };
 window.viewResumeDetails = (id) => {
     
-    window.location.href = `view-resume.html?id=${id}`;
+    window.location.href = `detail.html?id=${id}`;
 };
+window.editResume = (id) => {
+    window.location.href = `editor.html?edit=${id}`; 
+};
+if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+        try {
+            await signOut(auth);
+            window.location.replace("index.html");
+        } catch (error) {
+            console.error("Logout failed:", error);
+        }
+    });
+}

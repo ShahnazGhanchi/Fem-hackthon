@@ -14,7 +14,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-md-5 p-4 bg-white shadow-sm" style="height: 100vh; overflow-y: auto;">
-            <a href="dashboard.html" class="btn btn-outline-secondary mb-3">← Back to Dashboard</a>
+            <a href="dashbord.html" class="btn btn-outline-secondary mb-3">← Back to Dashboard</a>
             <h3 class="fw-bold">Build Your Resume</h3>
             <hr>
             
@@ -27,17 +27,29 @@
                 </div>
 
                 <div class="mb-4">
+                    <h5>Address</h5>
+                    <input type="text" id="add-input" class="form-control" placeholder="abs street ">
+                </div>
+                <div class="mb-4">
+                    <h5>Education</h5>
+                    <input type="text" id="edu-input" class="form-control" placeholder="college/uni name ">
+                </div>
+
+                <div class="mb-4">
                     <h5>Work Experience</h5>
                     <textarea id="exp-input" class="form-control" rows="4" placeholder="Briefly describe your work experience..."></textarea>
                 </div>
+
+                
 
                 <div class="mb-4">
                     <h5>Skills</h5>
                     <input type="text" id="skills-input" class="form-control" placeholder="e.g. HTML, CSS, JavaScript">
                 </div>
 
-                <button type="button" id="save-db" class="btn btn-primary w-100 mb-2">Save to Cloud</button>
-                <!-- <button type="button" onclick="window.print()" class="btn btn-dark w-100">Download PDF</button> -->
+
+                <button type="button" id="save-db" class="btn btn-dark w-100 mb-2">Save to Cloud</button>
+              
             </form>
         </div>
 
@@ -46,6 +58,14 @@
                 <div class="preview-header text-center">
                     <h1 id="p-name" class="fw-bold">YOUR NAME</h1>
                     <p><span id="p-email">email@example.com</span> | <span id="p-phone">0300-1234567</span></p>
+                </div>
+                <div class="preview-section">
+                    <h4 class="text-primary fw-bold">Address</h4>
+                    <p id="p-add">Abc street</p>
+                </div>
+                <div class="preview-section">
+                    <h4 class="text-primary fw-bold">Education</h4>
+                    <p id="p-edu">college/uni</p>
                 </div>
 
                 <div class="preview-section">
@@ -57,6 +77,7 @@
                     <h4 class="text-primary fw-bold">SKILLS</h4>
                     <p id="p-skills">Your skills will appear here...</p>
                 </div>
+                
             </div>
         </div>
     </div>
